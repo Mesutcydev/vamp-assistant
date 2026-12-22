@@ -406,7 +406,7 @@ final class LoginWindowInputServiceTests: XCTestCase {
         let backup = URL(fileURLWithPath: "/Applications/Vamp Assistant.before-build-86.app")
         let previous = URL(fileURLWithPath: "/Applications/Vamp Assistant.previous.app")
         let derived = URL(fileURLWithPath:
-            "/Users/m/Library/Developer/Xcode/DerivedData/BeetCode/Build/Products/Debug/Vamp Assistant.app")
+            "/tmp/Vamp Assistant.app")
         XCTAssertEqual(
             ApplicationLaunchResolver.preferredURL(
                 appName: "Vamp Assistant",

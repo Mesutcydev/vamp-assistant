@@ -1,6 +1,6 @@
 # Vamp Assistant release improvement work
 
-User authorized implementation of the audit recommendations step by step on 2026-09-04. Work is in `/Users/m/Downloads/beetcode/BeetCode`; preserve the separate dirty Desktop checkout. No deployment or publication has been requested.
+User authorized implementation of the audit recommendations step by step on 2026-09-04. Work is in `<REPO_DIR>`; preserve the separate dirty Desktop checkout. No deployment or publication has been requested.
 
 ## Baseline
 

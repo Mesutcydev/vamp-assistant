@@ -9,7 +9,7 @@ Prepared on 2026-10-01 with Xcode 27 beta. The iOS app remains 0.10.52 (131).
   and archive verification before extraction.
 - New Ed25519 signing key stored in login Keychain as `vamp-assistant`. Signing
   completed through Keychain. No private key was exported.
-- Developer ID archive/export signed by team `PUH4GMFV56`, with hardened runtime,
+- Developer ID archive/export signed by team `<TEAM_ID>`, with hardened runtime,
   secure timestamps, no debugger entitlement, and correctly signed Sparkle
   framework helpers.
 - Xcode Organizer **Direct Distribution** upload accepted by Apple. Submission:

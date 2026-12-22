@@ -171,7 +171,7 @@ final class VisionTests: XCTestCase {
         }
         let image = URL(fileURLWithPath:
             ProcessInfo.processInfo.environment["BEETCODE_VLM_IMAGE"]
-                ?? "/Users/m/Downloads/new project/menu-screenshot.png")
+                ?? "/tmp/menu-screenshot.png")
         let result = try await VisionEngine.shared.describe(
             imageAt: image,
             prompt: "Describe this image concisely for a coding agent.",

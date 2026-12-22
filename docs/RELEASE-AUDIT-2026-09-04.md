@@ -1,6 +1,6 @@
 # Vamp Assistant macOS and iOS release audit
 
-Audited 2026-09-04. Source: `/Users/m/Downloads/beetcode/BeetCode`, commit `5d47d21`, clean at the start. Repository versions: macOS **0.10.25 (78)** and iOS **0.1.35 (57)**. The installed Mac app inspected through its UI is **0.10.27 (80)**; its appearance observations are not proof of the older checkout's runtime behavior. Another checkout at `/Users/m/Desktop/vamp-assistant` has older version metadata and extensive uncommitted work; it was identified but not modified or treated as the release source. Reconcile the installed binary with its exact source before final sign-off.
+Audited 2026-09-04. Source: `<REPO_DIR>`, commit `5d47d21`, clean at the start. Repository versions: macOS **0.10.25 (78)** and iOS **0.1.35 (57)**. The installed Mac app inspected through its UI is **0.10.27 (80)**; its appearance observations are not proof of the older checkout's runtime behavior. Another checkout at `<PUBLIC_REPO_DIR>` has older version metadata and extensive uncommitted work; it was identified but not modified or treated as the release source. Reconcile the installed binary with its exact source before final sign-off.
 
 **Decision: hold a broad public release until remote-stream revocation and iOS state races are fixed and verified.** The product already has substantial capability; reliability and a predictable first-run experience are more valuable than another large feature in this release.
 
