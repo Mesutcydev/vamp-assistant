@@ -6,6 +6,16 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Vamp Assistant</title>
         <item>
+            <title>0.10.64</title>
+            <pubDate>Mon, 28 Dec 2026 14:10:33 +0300</pubDate>
+            <link>https://thevamp.app/assistant/</link>
+            <sparkle:version>143</sparkle:version>
+            <sparkle:shortVersionString>0.10.64</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.64/Vamp-Assistant-0.10.64-build-143-public.zip" length="42805693" type="application/octet-stream" sparkle:edSignature="f6mwB9XqFWEhfEcCDGoPGxRMDuZLVyRMqpquxJEeW58L5+YksaO7q2zBfvBNYMl4LrrXBrTWw78T85m6/n2kAg=="/>
+        </item>
+        <item>
             <title>0.10.63</title>
             <pubDate>Mon, 28 Dec 2026 13:01:53 +0300</pubDate>
             <link>https://thevamp.app/assistant/</link>
@@ -108,6 +118,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: CWyi5hzZalhSpY4pJ81lfGWttUbJhKplr+v+PD7Ccd9PBNwT1qXliSnHlAlfzSA9hsTIKZyhZa63KFBZfzpMBA==
-length: 8218
+edSignature: tolXFwFjqvfoXAoBCJEVWvCJnNcZrmTXz1R1hbQo04AF5mtioj2F8KgJXi3G3UY/8d3Dd0hg8G0+mko5hSoRBQ==
+length: 8996
 -->
