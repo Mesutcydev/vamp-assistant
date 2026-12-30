@@ -196,6 +196,18 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
+### 1.6 TinyASR Native Runtime (`Native/TinyASR`)
+
+- **Upstream:** <https://github.com/dkaraush/tinyasr> (commit `c2e03f26442ab2e4b9e14c3919a85eede2f86d84`)
+- **License:** Apache-2.0
+- **Integration:** Statically linked as `libtinyasr.a` (prepared by `scripts/bootstrap-voice-runtimes.py`) for on-device streaming speech recognition (`tinyasr`) and spoken language identification (`tinylid`).
+
+### 1.7 ONNX Runtime (`Native/OnnxRuntime`)
+
+- **Upstream:** <https://github.com/microsoft/onnxruntime> (`v1.32.0`, `onnxruntime-osx-arm64-1.32.0.tgz`)
+- **License:** MIT License
+- **Integration:** Embedded as `Contents/Frameworks/libonnxruntime.dylib` (prepared by `scripts/bootstrap-voice-runtimes.py`) and loaded lazily through the C bridge in `Native/OnnxRuntime/bridge/` to run Supertonic 3 text-to-speech.
+
 ---
 
 ## Section 2 — Model Catalog & Quantization Ecosystem Attributions
@@ -217,6 +229,9 @@ Optional local models and speculative drafters listed in `Core/ModelManager/Mode
 - **DeepSeek** (`DeepSeek-R1-Distill`) — MIT
 - **NVIDIA** (`Nemotron-3`, `Nemotron-3.5`) — NVIDIA Open Model License / see respective model cards
 - **HuggingFaceTB / Hugging Face** (`SmolVLM2`) — Apache-2.0
+- **Supertone** (`Supertone/supertonic-3` text-to-speech weights) — OpenRAIL-M (reference Swift inference pipeline adapted from <https://github.com/supertone-inc/supertonic>, MIT License)
+- **Telegram / TinyASR** (`TelegramMessenger/TinyASR` multilingual Zipformer INT4 speech packs, `tinylid`, `tinypar`) — Apache-2.0
+- **Silero Team** (`silero_vad.onnx` voice activity detector distributed alongside TinyASR) — MIT License
 
 ### Quantization, Conversion & Speculative Drafter Contributors
 
