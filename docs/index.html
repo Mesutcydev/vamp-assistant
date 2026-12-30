@@ -216,10 +216,15 @@
     .preview-subhead span:last-child { color: var(--dim); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
     .support-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 13px; }
     .support-preview-grid .preview-slot { min-height: 0; }
-    .support-preview-grid .preview-slot-art.actual { height: 370px; min-height: 0; background: #090b11; }
-    .support-preview-grid .preview-slot-art.actual img { height: 100%; object-fit: cover; object-position: center; }
+    .support-preview-grid .preview-slot-art.actual { height: auto; aspect-ratio: 16 / 10; min-height: 0; background: #07080a; }
+    .support-preview-grid .preview-slot-art.actual img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center; }
     .support-preview-grid .preview-slot { box-shadow: 0 18px 42px rgba(0, 0, 0, .18); transition: transform 220ms var(--ease-out), border-color 180ms ease-out, box-shadow 220ms ease-out; }
     .support-preview-grid .preview-slot:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 24px 52px rgba(0, 0, 0, .27); }
+    .studio-preview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .studio-preview-grid .preview-slot { min-height: 0; box-shadow: 0 20px 48px rgba(0, 0, 0, .28); transition: transform 220ms var(--ease-out), border-color 180ms ease-out, box-shadow 220ms ease-out; }
+    .studio-preview-grid .preview-slot:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 28px 58px rgba(0, 0, 0, .38); }
+    .studio-preview-grid .preview-slot-art.actual { aspect-ratio: 16 / 10; min-height: 0; margin: 10px; background: #050506; }
+    .studio-preview-grid .preview-slot-art.actual img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
 
     .details { display: grid; grid-template-columns: .7fr 1.3fr; gap: 72px; align-items: start; }
     .details h2 { margin: 10px 0 15px; font-size: clamp(38px, 5vw, 60px); line-height: .95; letter-spacing: -.06em; }
@@ -287,7 +292,7 @@
       .manifest-row { grid-template-columns: 1fr auto; gap: 7px 12px; }
       .manifest-row span { grid-column: 1 / -1; grid-row: 2; }
       .manifest-row em { grid-column: 2; grid-row: 1; }
-      .flow, .card-grid, .split, .preview-grid, .support-preview-grid { grid-template-columns: 1fr; }
+      .flow, .card-grid, .split, .preview-grid, .support-preview-grid, .studio-preview-grid { grid-template-columns: 1fr; }
       .flow-step { min-height: 180px; border-right: 0; border-bottom: 1px solid var(--line); }
       .flow-step:last-child { border-bottom: 0; }
       .flow-step::after { top: auto; right: 22px; bottom: 22px; content: "↓"; }
@@ -315,15 +320,15 @@
     <div class="shell nav">
       <a class="brand" href="#top" aria-label="Vamp Assistant home">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span>Vamp Assistant</span><span class="brand-version">v0.10.61</span>
+        <span>Vamp Assistant</span><span class="brand-version">v0.10.54</span>
       </a>
       <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
         <a href="#capabilities">Capabilities</a><a href="#agent">Agent loop</a><a href="#remote">Remote iOS</a><a href="#previews">Previews</a><a href="https://github.com/Mesutcydev/vamp-assistant">GitHub ↗</a>
       </nav>
       <div class="nav-actions">
         <span class="nav-meta">APPLE SILICON / macOS 15+</span>
-        <a class="button ghost" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.52/Vamp-Assistant-iOS-0.10.52-build-131-unsigned.ipa">iOS app</a>
-        <a class="button primary" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.61/Vamp-Assistant-0.10.61-build-140-public.zip">Download for Mac</a>
+        <a class="button ghost" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.48/Vamp-Assistant-iOS-0.10.48-build-127-unsigned.ipa">iOS app</a>
+        <a class="button primary" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.54/Vamp-Assistant-0.10.54-build-133-public.zip">Download for Mac</a>
         <button class="menu-button" id="menu-button" type="button" aria-controls="primary-nav" aria-expanded="false">Menu</button>
       </div>
     </div>
@@ -336,12 +341,12 @@
           <div class="hero-status"><span class="status-dot" aria-hidden="true"></span><span>LOCAL RUNTIME ONLINE</span><span>·</span><span>MAC + IPHONE / IPAD</span></div>
           <h1>The coding agent that stays <span class="accent">close</span> to the code.</h1>
           <p class="hero-lede">A native Apple Silicon workspace for local models, safe edits, builds, simulators, browsers, and the whole agent loop — with your Mac in your pocket when you need it.</p>
-          <div class="hero-actions"><a class="button primary" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.61/Vamp-Assistant-0.10.61-build-140-public.zip">Download for Mac ↗</a><a class="button ghost" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.52/Vamp-Assistant-iOS-0.10.52-build-131-unsigned.ipa">Get Vamp Assistant for iOS ↗</a><a class="button ghost" href="https://github.com/Mesutcydev/vamp-assistant">Read the source ↗</a></div>
-          <div class="hero-footnote">Apple Silicon · macOS 15+ · Apple notarized · Sparkle updates</div>
+          <div class="hero-actions"><a class="button primary" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.54/Vamp-Assistant-0.10.54-build-133-public.zip">Download for Mac ↗</a><a class="button ghost" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.48/Vamp-Assistant-iOS-0.10.48-build-127-unsigned.ipa">Get Vamp Assistant for iOS ↗</a><a class="button ghost" href="https://github.com/Mesutcydev/vamp-assistant">Read the source ↗</a></div>
+          <div class="hero-footnote">Apple Silicon · macOS 15+ · Apple notarized · Sparkle updates · open source</div>
         </div>
         <div class="hero-stage reveal">
-          <figure class="hero-art"><img class="hero-image" src="screenshots/app.png" alt="Vamp Assistant Mac app with a chat deck on the left, the conversation in the middle, an agent lane with live run steps and a context gauge on the right, and the composer below" fetchpriority="high"></figure>
-          <div class="float-chip"><span class="status-dot" aria-hidden="true"></span><span>agent state:</span><strong>ready to work</strong></div>
+          <figure class="hero-art"><img class="hero-image" src="previews/01_studio_shell_and_header.png" alt="Vamp Assistant Local Studio for macOS showing the OpenMono OLED Field Unit shell, scannable sidebar, live micro-telemetry bar, composer deck, and Warm Stone light theme parity" fetchpriority="high"></figure>
+          <div class="float-chip"><span class="status-dot" aria-hidden="true"></span><span>local studio:</span><strong>46.7 t/s · DFlash2 · ready</strong></div>
         </div>
       </div>
     </section>
@@ -368,7 +373,7 @@
 
     <section class="section" id="remote">
       <div class="shell remote">
-        <div class="remote-copy reveal"><div class="eyebrow">03 / Vamp Assistant for iOS</div><h2>Your Mac.<br>In your pocket.</h2><p>Pair once from the native iPhone or iPad app. Continue a session, send the next instruction, approve a tool call, or take over the Mac directly.</p><ul class="remote-list"><li>Live session responses</li><li>Approvals + questions</li><li>Live Mac screen</li><li>Trackpad + pointer input</li><li>Keyboard input</li><li>Remote terminal</li><li>Audio streaming</li><li>LAN + Tailscale pairing</li></ul><a class="button primary" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.52/Vamp-Assistant-iOS-0.10.52-build-131-unsigned.ipa">Download the iOS IPA ↗</a></div>
+        <div class="remote-copy reveal"><div class="eyebrow">03 / Vamp Assistant for iOS</div><h2>Your Mac.<br>In your pocket.</h2><p>Pair once from the native iPhone or iPad app. Continue a session, send the next instruction, approve a tool call, or take over the Mac directly.</p><ul class="remote-list"><li>Live session responses</li><li>Approvals + questions</li><li>Live Mac screen</li><li>Trackpad + pointer input</li><li>Keyboard input</li><li>Remote terminal</li><li>Audio streaming</li><li>LAN + Tailscale pairing</li></ul><a class="button primary" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.48/Vamp-Assistant-iOS-0.10.48-build-127-unsigned.ipa">Download the iOS IPA ↗</a></div>
         <div class="remote-visual reveal"><figure class="remote-frame"><img src="previews/ios/remote-pairing-simulator.png" alt="Vamp Assistant Remote iOS pairing screen with QR pairing, Tailscale, and direct-to-Mac messaging"><figcaption class="remote-caption"><strong>PAIR FROM IPHONE</strong><span class="mono">private · direct to Mac</span></figcaption></figure></div>
       </div>
     </section>
@@ -381,19 +386,25 @@
     </section>
 
     <section class="section compact" id="previews">
-      <div class="shell"><div class="section-head reveal"><div><div class="eyebrow">05 / Vamp Assistant Remote</div><h2>The Mac,<br>in your hand.</h2></div><p>Start with a bot, browse sessions, switch computers, and move work directly to your Mac. The companion app, browser control, and native host stay part of one continuous workflow.</p></div>
-        <div class="ios-gallery">
+      <div class="shell"><div class="section-head reveal"><div><div class="eyebrow">05 / App Previews</div><h2>Local Studio on Mac.<br>Companion in your hand.</h2></div><p>OpenMono Field Unit craft across OLED Dark and Warm Stone Light — live micro-telemetry, vertical slash and MCP commands, sandboxed HTML5 artifact previews, and unified-memory Model Studio.</p></div>
+        <div class="studio-preview-grid">
+          <figure class="preview-slot reveal" data-preview-slot="studio-shell"><div class="preview-slot-art actual"><img src="previews/01_studio_shell_and_header.png" alt="Vamp Assistant Studio shell with scannable sidebar, live micro-telemetry bar, composer deck, and Warm Stone light theme parity" loading="lazy"></div><figcaption><strong>Studio Shell &amp; Live Micro-Telemetry</strong><span>01 / macOS</span></figcaption></figure>
+          <figure class="preview-slot reveal" data-preview-slot="composer-deck"><div class="preview-slot-art actual"><img src="previews/02_composer_deck_and_slash.png" alt="Vamp Assistant composer deck with vertical MCP and built-in slash command palette, instant unload key, and Smart Reasoning popover" loading="lazy"></div><figcaption><strong>Composer Deck &amp; Slash / MCP Palette</strong><span>02 / macOS</span></figcaption></figure>
+          <figure class="preview-slot reveal" data-preview-slot="artifact-split"><div class="preview-slot-art actual"><img src="previews/03_chat_stream_and_artifact_split.png" alt="Vamp Assistant chat stream with timed reasoning rail, syntax-highlighted code, inline diff, turn fork, and live 60 FPS HTML5 Canvas artifact split pane" loading="lazy"></div><figcaption><strong>Chat Stream + Live HTML5 Artifact Split</strong><span>03 / macOS</span></figcaption></figure>
+          <figure class="preview-slot reveal" data-preview-slot="model-studio"><div class="preview-slot-art actual"><img src="previews/04_model_studio_drawer.png" alt="Vamp Assistant Local Model Studio with 16 GB segmented unified memory headroom gauge, live telemetry hero, one-click DFlash-2 and Smart Reasoning toggles, and Split-Turn A/B Compare" loading="lazy"></div><figcaption><strong>Local Model Studio &amp; 16 GB RAM Gauge</strong><span>04 / macOS</span></figcaption></figure>
+        </div>
+        <div class="preview-subhead"><span class="eyebrow">Vamp Assistant Remote</span><span>iPhone &amp; iPad companion / browser control</span></div>
+        <div class="ios-gallery" style="margin-top:16px">
           <figure class="ios-feature reveal"><img src="previews/ios/bot-session.png" alt="Vamp Assistant new session screen with Assistant, Builder, Reviewer, Navigator, and other bots" loading="lazy"><figcaption><strong>Start with a bot</strong><span>01 / new session</span></figcaption></figure>
           <figure class="ios-shot reveal"><img src="previews/ios/home.png" alt="Vamp Assistant Remote home screen with sessions and optional bots" loading="lazy"><figcaption><strong>Home</strong><span>02</span></figcaption></figure>
           <figure class="ios-shot reveal"><img src="previews/ios/computers.png" alt="Vamp Assistant Remote computer switcher showing a paired Mac" loading="lazy"><figcaption><strong>Your computers</strong><span>03</span></figcaption></figure>
           <figure class="ios-shot reveal"><img src="previews/ios/share-with-mac.png" alt="Vamp Assistant Remote share screen for moving clipboard and files to a Mac" loading="lazy"><figcaption><strong>Share with Mac</strong><span>04</span></figcaption></figure>
         </div>
-        <div class="preview-subhead"><span class="eyebrow">Companion surfaces</span><span>browser control / native macOS</span></div>
-        <div class="support-preview-grid">
+        <div class="support-preview-grid" style="margin-top:16px">
           <figure class="preview-slot reveal" data-preview-slot="browser-control"><div class="preview-slot-art actual"><img src="previews/browser-control-navigator.png" alt="Vamp Assistant Remote browser-control setup with Navigator selected and suggested web tasks" loading="lazy"></div><figcaption><strong>Observe · act · verify</strong><span>Browser control</span></figcaption></figure>
-          <figure class="preview-slot reveal" data-preview-slot="macos-app"><div class="preview-slot-art actual"><img src="screenshots/app.png" alt="Vamp Assistant macOS window with the chat deck, conversation, agent lane and composer" loading="lazy"></div><figcaption><strong>Native coding workspace</strong><span>macOS</span></figcaption></figure>
+          <figure class="preview-slot reveal" data-preview-slot="macos-app"><div class="preview-slot-art actual"><img src="previews/03_chat_stream_and_artifact_split.png" alt="Vamp Assistant macOS live coding stream with inline diff and sandboxed HTML5 canvas artifact preview" loading="lazy"></div><figcaption><strong>Live diff + sandboxed artifact preview</strong><span>macOS Studio</span></figcaption></figure>
         </div>
-        <div class="preview-note">iOS preview order: bot setup first, home second, then computer switching and Mac sharing. The larger panels above show the browser-control surface and native Mac host.</div>
+        <div class="preview-note">macOS Local Studio previews (01–04) above showcase the OpenMono Field Unit shell, slash/MCP palette, live artifact split pane, and 16 GB Local Model Studio alongside the native iOS companion.</div>
       </div>
     </section>
 
@@ -401,7 +412,7 @@
       <div class="shell details"><div class="reveal"><div class="eyebrow">06 / Runtime details</div><h2>Small surface.<br>Deep system.</h2><p class="details-intro">A focused native app, with the important edges handled deliberately.</p></div><div class="spec-table reveal"><div class="spec-row"><strong>Mac</strong><span>Apple Silicon · macOS 15+ · native SwiftUI</span></div><div class="spec-row"><strong>Inference</strong><span>Core AI · MLX in-process · GGUF / llama.cpp · OpenAI-compatible and BYOK providers</span></div><div class="spec-row"><strong>Remote</strong><span>Native iPhone + iPad companion · camera QR pairing · session sync · live Mac control</span></div><div class="spec-row"><strong>Safety</strong><span>Permission-gated mutations · workspace confinement · sanitized shell · encrypted sessions</span></div><div class="spec-row"><strong>Apple workflow</strong><span>Browser · iOS Simulator · build diagnostics · signing · device install · App Store Connect</span></div><div class="spec-row"><strong>Source</strong><span>Open source · MIT license · model weights are never bundled</span></div></div></div>
     </section>
 
-    <section class="cta"><div class="shell"><div class="cta-card reveal"><div><div class="eyebrow">Ready when you are</div><h2>Bring a project.<br>Keep control.</h2><p>Start with a local model, connect your provider, or pair the phone that is already in your hand.</p></div><div class="cta-actions"><a class="button primary" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.61/Vamp-Assistant-0.10.61-build-140-public.zip">Download for Mac ↗</a><a class="button ghost" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.52/Vamp-Assistant-iOS-0.10.52-build-131-unsigned.ipa">Get iOS app ↗</a></div></div></div></section>
+    <section class="cta"><div class="shell"><div class="cta-card reveal"><div><div class="eyebrow">Ready when you are</div><h2>Bring a project.<br>Keep control.</h2><p>Start with a local model, connect your provider, or pair the phone that is already in your hand.</p></div><div class="cta-actions"><a class="button primary" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.54/Vamp-Assistant-0.10.54-build-133-public.zip">Download for Mac ↗</a><a class="button ghost" href="https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.48/Vamp-Assistant-iOS-0.10.48-build-127-unsigned.ipa">Get iOS app ↗</a></div></div></div></section>
   </main>
 
   <footer class="site-footer"><div class="shell footer-row"><span>Vamp Assistant · native AI companion for Apple Silicon · <span id="year">2026</span></span><div class="footer-links"><a href="https://github.com/Mesutcydev/vamp-assistant">GitHub ↗</a><a href="https://github.com/Mesutcydev/vamp-assistant/blob/main/docs/SECURITY.md">Security ↗</a><a href="https://github.com/Mesutcydev/vamp-assistant/blob/main/LICENSE">MIT license ↗</a></div></div></footer>

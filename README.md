@@ -6,7 +6,7 @@ A native, assistant-first **Apple Silicon macOS companion**. Vamp Assistant runs
 [![Open source](https://img.shields.io/badge/Open%20source-7A1F3D?style=for-the-badge)](LICENSE)
 
 <p align="center">
-  <img src="docs/screenshots/app.png" alt="Vamp Assistant macOS window with a chat deck, the conversation, an agent lane with live run steps and a context gauge, and the composer" width="960">
+  <img src="docs/previews/01_studio_shell_and_header.png" alt="Vamp Assistant — Next-Gen Local Studio shell, scannable sidebar, and live micro-telemetry" width="960">
 </p>
 
 <p align="center">
@@ -14,25 +14,33 @@ A native, assistant-first **Apple Silicon macOS companion**. Vamp Assistant runs
   <a href="https://github.com/Mesutcydev/vamp-assistant/releases/latest">Download the latest release</a>
 </p>
 
+## Current local inference runtimes
+
+Install the pinned LFM3 Omni, Llama, Qwen, and Bonsai GGUF runtimes with
+`python3 scripts/install-inference-runtimes.py --runtime compatible`.
+The app selects them from model metadata and preserves existing runtime entries.
+Local Omni audio/video analysis and WAV speech are available through session
+tools. See [supported formats, setup, and verification](docs/RUNTIME-COMPATIBILITY-2026-11-08.md).
+
 ## Product previews
 
-Vamp Assistant keeps chats, specialist bots, browser and Mac control together. Assistant mode can search and browse the web and save generated text documents through a user-controlled native Save panel; projects, shell, files, and Simulator remain available through the optional Code capability.
+Vamp Assistant brings together local Apple Silicon inference, a tactile OpenMono Field Unit studio UI, live HTML5/SVG artifact previews, specialist bots, browser and Mac control, and optional Code workflows.
 
-| Start screen | Light appearance |
+| Studio Shell, Sidebar & Live Micro-Telemetry | Composer Deck, Slash/MCP Palette & Smart Reasoning |
 | --- | --- |
-| <img src="docs/previews/homepage.jpg" alt="Vamp Assistant start screen in dark: one question and the composer below the middle" width="480"> | <img src="docs/previews/chat-light.jpg" alt="A chat in the light appearance with the chat deck and the composer" width="480"> |
+| <img src="docs/previews/01_studio_shell_and_header.png" alt="Vamp Assistant Studio shell, scannable sidebar, live micro-telemetry bar, and Warm Stone light theme parity" width="480"> | <img src="docs/previews/02_composer_deck_and_slash.png" alt="Vamp Assistant composer deck with vertical MCP and built-in slash command palette, instant unload key, and Smart Reasoning popover" width="480"> |
 
-| Docked panels | OLED appearance |
+| Chat Stream + Live HTML5 Artifact Split Pane | Local Model Studio & Unified Memory Gauge |
 | --- | --- |
-| <img src="docs/previews/browser.jpg" alt="A chat with the Browser and Diagnostics panes docked beside it" width="480"> | <img src="docs/previews/chat-oled.jpg" alt="A chat in the OLED appearance: true black with hairlines" width="480"> |
+| <img src="docs/previews/03_chat_stream_and_artifact_split.png" alt="Vamp Assistant chat stream with timed reasoning rail, syntax-highlighted code, inline diff, turn fork, and live 60 FPS HTML5 Canvas artifact split pane" width="480"> | <img src="docs/previews/04_model_studio_drawer.png" alt="Vamp Assistant Local Model Studio with 16 GB segmented unified memory headroom gauge, live telemetry hero, one-click DFlash-2 and Smart Reasoning toggles, and Split-Turn A/B Compare" width="480"> |
 
-The [Vamp Assistant site](https://mesutcydev.github.io/vamp-assistant/) has the full preview gallery, a dark-only design, and app details.
+The [Vamp Assistant site](https://mesutcydev.github.io/vamp-assistant/) has the full macOS Studio and iOS companion preview gallery, runtime architecture, and download links.
 
 ## Vamp Assistant for iPhone and iPad
 
 The repository includes a native SwiftUI companion app that connects to the Mac app's existing private Remote Sessions endpoint. It supports camera QR pairing, one-tap reconnection, secure token storage, session browsing, new local/API sessions, live responses, prompts, stop controls, approvals/questions, and permission-gated clipboard and file exchange.
 
-[Download the latest unsigned iPhone/iPad IPA](https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.52/Vamp-Assistant-iOS-0.10.52-build-131-unsigned.ipa)
+[Download the latest unsigned iPhone/iPad IPA](https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.48/Vamp-Assistant-iOS-0.10.48-build-127-unsigned.ipa)
 
 [Add the Vamp Assistant AltStore source](https://mesutcydev.github.io/vamp-assistant/apps.json)
 
@@ -50,7 +58,7 @@ The resulting `Vamp-Assistant-iOS-*-unsigned.ipa` can be re-signed with AltStore
 
 Vamp Assistant can use [TinyFish Search](https://docs.tinyfish.ai/search-api) for current, ranked web sources, snippets, and URLs. Add the key in **Settings → Providers → TinyFish Search**; it is stored in the Mac Keychain and the read-only `web_search` tool is then available in Assistant, Code, browser-control, and bot runs. The assistant can pass a returned URL to `web_fetch` or the in-app browser for verification. For headless/CLI use, set `TINYFISH_API_KEY` before launching the host. No TinyFish key is bundled with the app.
 
-**Install:** [download the notarized Apple Silicon ZIP](https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.61/Vamp-Assistant-0.10.61-build-140-public.zip), extract it, and move **Vamp Assistant.app** to Applications. Apple Silicon + macOS 15+.
+**Install:** [download the notarized Apple Silicon ZIP](https://github.com/Mesutcydev/vamp-assistant/releases/download/v0.10.54/Vamp-Assistant-0.10.54-build-133-public.zip), extract it, and move **Vamp Assistant.app** to Applications. Apple Silicon + macOS 15+.
 
 > This release is Developer ID signed and notarized by Apple. Sparkle checks for updates automatically; use **Vamp Assistant → Check for Updates…** to check manually.
 
@@ -62,6 +70,40 @@ Run the Apple apps CI matrix before release. It tests the macOS and iOS targets
 and builds both Release configurations with Xcode 26.6. Local test runs that
 exercise Ship Center must export both `DEVELOPER_DIR` and
 `TEST_RUNNER_DEVELOPER_DIR` to the full Xcode developer directory.
+
+Vamp Assistant uses Sparkle 2.10.0 for signed in-app updates. **Check for Updates…**
+is available in the app menu and **Settings → General → Updates**, with a daily
+automatic-check preference. Updates require confirmation before installation.
+Update archives and the appcast are signed with the app's Ed25519 key, whose
+private half stays in the login Keychain under the `vamp-assistant` account.
+
+Prepare a Developer ID archive for **Xcode Organizer → Distribute App → Direct
+Distribution**:
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode-beta.app/Contents/Developer ./scripts/release-vamp-macos.sh --prepare
+```
+
+The script selects the sole valid Developer ID Application identity, excluding
+revoked certificates. Set `VAMP_SIGNING_IDENTITY` to a certificate SHA-1 when
+multiple valid identities exist. Xcode's signed-in Apple account handles
+notarization; no separate API key or password is required by the scripts.
+`--submit` uses Xcode's command-line upload flow, and `--export-notarized
+/path/to/App.xcarchive` exports an accepted archive and packages it.
+
+After Xcode exports the notarized app, create the public ZIP and signed feed:
+
+```sh
+./scripts/finalize-vamp-macos.sh "/path/to/notarized/Vamp Assistant.app"
+```
+
+Upload the ZIP and checksum to its `v<version>` GitHub release first, then publish
+the generated `dist/updates/<version>-build-<build>/appcast.xml` as
+`docs/appcast.xml`. The embedded feed URL is
+`https://mesutcydev.github.io/vamp-assistant/appcast.xml`. Never publish a feed
+whose archive is unavailable or edit a signed feed without signing it again.
+Existing preview versions need one manual installation to gain Sparkle updates.
+See [macOS distribution](docs/MACOS-DISTRIBUTION.md) for verification and recovery.
 
 The DMG packager defaults to a clearly named `preview` artifact. Public packaging
 requires a Developer ID signed app with hardened runtime and a stapled
@@ -78,38 +120,6 @@ to overwrite an existing version/build artifact; choose a new build number.
 See [release audit](docs/RELEASE-AUDIT-2026-09-04.md) and
 [implementation and verification log](docs/RELEASE-IMPROVEMENTS-2026-09-04.md)
 for the current release work.
-
-## v0.10.61 — faster first reply on SSD-backed models
-
-- SSD-backed (PLE) GGUF models run a short warm-up generation right after loading, so the first real turn no longer waits on weights still being read from the drive.
-
-## v0.10.60 — SSD-backed PLE (Engram) GGUF support
-
-- GGUF checkpoints with a per-layer-embedding ("Engram") table (qwen4exp family, e.g. Qwen4 35B-A3B uncensored builds) now load with the table paged from SSD on demand — large 20 GB+ MoE quants run on 16 GB Macs at CPU-class speed with no swap.
-- New managed llama.cpp PLE runtime routes the architecture; models too large for RAM show as "Marginal" in the library instead of being refused.
-
-## v0.10.59 — QR-pinned TLS 1.3, Bonjour discovery & security hardening
-
-- Remote Sessions now serves QR-pinned TLS 1.3 (`LocalTLSServer` + per-Mac P-256 certificate) alongside Bonjour (`_vamp._tcp`) local discovery and automatic DHCP IP recovery.
-- Remote Unlock over LAN now requires verified TLS 1.3; cleartext LAN HTTP remains blocked.
-- Hardened command policy, web fetch, OAuth loopback, local API server limits, PTY lifecycle, MLX/agent concurrency, H.264/audio streaming, and UI/UX accessibility & motion across macOS and iOS.
-
-## v0.10.58 — Quiet when idle
-
-- The app no longer works the Mac while it sits idle. 0.10.57 used about 36 % CPU with nothing running; 0.10.58 uses about 2 %.
-- The start screen's sparkle and the model dot hold still, and the glass panels no longer carry a moving sheen.
-- The local API server, MCP connections and the Codex app server no longer hold Swift concurrency threads while they wait.
-
-## v0.10.57 — Spotlight × Theater redesign
-
-- Three-pane window: a chat deck on the left with each chat as a card, the conversation in the middle, and an agent lane on the right with live run steps, a context gauge, and Undo checkpoint and Review.
-- Toolbar with a stacked-cards deck button and New chat beside the traffic lights, a centred title pill that opens the chat and command switcher (⌘K), and Browser, Simulator and Agent lane buttons.
-- Layout adapts to window size: the agent lane docks at 1168 pt and the chat deck at 888 pt, and each floats below that width. The minimum window is 600 × 480.
-- Composer with Auto, Plan and Goal modes above one raised card. Send turns into Stop while the agent runs, and approvals dock above the composer.
-- Transcript reads like a document: your turns are headings, replies are prose, and tool work is a quiet list of steps. Runs that change files end in a card with Revert and Review.
-- Dark, light and OLED appearances, with one accent that follows the macOS accent colour. Reduce Motion turns animation off.
-- Accent, typeface and text size settings now take effect. They were silently ignored before.
-
 ## v0.10.28 — Reliable remote login input
 
 - Remote Unlock sends every password character as both its physical key event and its Unicode value, fixing login-window beeps while preserving the active Mac keyboard layout.
@@ -374,7 +384,7 @@ Docs: [`ARCHITECTURE.md`](docs/ARCHITECTURE.md) ·
 - **Major provider coverage**: OpenAI Responses and chat completions,
   Anthropic Messages, Gemini, OpenRouter, DeepSeek, Alibaba DashScope,
   LongCat, OpenCode Zen/Go, Mistral, Groq, xAI, Together AI, Fireworks,
-  Cerebras, Perplexity, Cohere, Hugging Face, NVIDIA NIM, DeepInfra, and
+  Cerebras, Perplexity, Cohere, Hugging Face, NVIDIA API (NIM), DeepInfra, and
   Tabitoken.
   Custom OpenAI-compatible endpoints continue to cover Ollama, LM Studio,
   vLLM, llama.cpp, and private gateways.
@@ -546,7 +556,7 @@ Project policy reference: [`docs/PROJECT-POLICY.md`](docs/PROJECT-POLICY.md).
 ## v0.9.0 — ChatGPT account access and provider surfaces
 
 - OpenAI account sign-in uses the official local Codex app-server browser/device-code flow; Vamp Assistant never stores ChatGPT refresh tokens or treats account access as an API key.
-- Live account model discovery appears beside local and BYOK API models in the composer picker.
+- Live account model discovery appears beside local and BYOK API models in the composer picker. GPT-6 Astra is pinned as the latest ChatGPT model even when Codex hides it from its default list.
 - Account-backed turns reuse the native transcript, reasoning, approvals, MCP/tool events, persisted thread continuity, and a working Stop/interrupt path.
 - Settings now gives account access its own card and keeps API-key providers independent.
 
@@ -576,9 +586,6 @@ Project policy reference: [`docs/PROJECT-POLICY.md`](docs/PROJECT-POLICY.md).
 - **Xcode 26.6 or Xcode 27.0** / Swift 6 (the same `project.yml` builds on both)
 - XcodeGen (`brew install xcodegen`)
 - 8 GB Macs: Qwen3 1.7B is the recommended first model; 4B is marginal; 7B+ is refused by the admission gate on this tier.
-
-
-Source for the current macOS release: [v0.10.61](https://github.com/Mesutcydev/vamp-assistant/tree/v0.10.61).
 
 ## Build
 
@@ -716,10 +723,12 @@ picker; the format and architecture are selected from the model metadata.
 - Multi-model residency is bounded by the memory advisor; on smaller tiers
   the coordinator still unloads before admitting another model.
 
-## Open-source dependencies
+## Open-source dependencies & acknowledgments
 
-- [mlx-swift](https://github.com/ml-explore/mlx-swift) — MIT
-- [mlx-swift-lm](https://github.com/ml-explore/mlx-swift-lm) — MIT
-- [swift-transformers](https://github.com/huggingface/swift-transformers) — Apache-2.0
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) (also bundled inside `Vamp Assistant.app/Contents/Resources/THIRD_PARTY_NOTICES.md`) for full legal notices, exact pinned versions, model/quantizer attributions, and community acknowledgments:
 
-The design was informed by the memory, thermal, downloader, and lifecycle patterns in [Mesutcydev/ios-local-llm](https://github.com/Mesutcydev/ios-local-llm), an MIT-licensed reference project.
+- **Bundled runtimes & libraries:** [llama.cpp](https://github.com/ggml-org/llama.cpp) (`b12611` + Prism `prism-b12220-41c86f7`, MIT), [Liquid4All/lfm3-metal](https://github.com/Liquid4All/lfm3-metal) (**LFM Open License v1.0** — not MIT; see [LFM3-Metal-LICENSE.txt](ThirdParty/lfm3-metal/LFM3-Metal-LICENSE.txt)), **OpenMono** ([anomalyco/openmono](https://github.com/anomalyco/openmono), **SIL OFL 1.1**, derived from [Iosevka](https://github.com/be5invis/Iosevka)), **VampNativeCore** (embedded Rust `ripgrep` crates `ignore`, `grep-searcher`, `grep-regex` — MIT/Unlicense), [Sparkle](https://github.com/sparkle-project/Sparkle) (MIT), [mlx-swift](https://github.com/ml-explore/mlx-swift) (MIT), [mlx-swift-lm](https://github.com/ml-explore/mlx-swift-lm) (MIT), [swift-transformers](https://github.com/huggingface/swift-transformers) (Apache-2.0), and [SwiftTerm](https://github.com/migueldeicaza/SwiftTerm) (MIT).
+- **Community inspiration (not bundled):** [OpenCode](https://github.com/anomalyco/opencode), [Zed](https://github.com/zed-industries/zed), [Goose](https://github.com/block/goose), [Cline](https://github.com/cline/cline), [Jan](https://github.com/janhq/jan), [Ghostty](https://github.com/ghostty-org/ghostty), [Fullmoon](https://github.com/mainframecomputer/fullmoon-ios), [Enchanted](https://github.com/gluonfield/enchanted), [Open WebUI](https://github.com/open-webui/open-webui), [Cherry Studio](https://github.com/CherryHQ/cherry-studio), [LobeChat](https://github.com/lobehub/lobe-chat), [incoai/splash](https://github.com/incoai/splash), [trymirai/uzu](https://github.com/trymirai/uzu), [mistral.rs](https://github.com/EricLBuehler/mistral.rs), [candle](https://github.com/huggingface/candle), [vllm-mlx](https://github.com/waybarrios/vllm-mlx), [collider](https://github.com/fermionresearch/collider), `anomalyco/blood`, and [Mesutcydev/ios-local-llm](https://github.com/Mesutcydev/ios-local-llm).
+
+The current website DMG preview bundles the upstream and Prism GGUF runtimes.
+It is Developer ID signed; Apple notarization and Sparkle promotion are deferred.
